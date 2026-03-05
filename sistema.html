@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Wanderley Lopes Batista">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="cachorro-principal.svg">
+  <title>Painel PetShop - Proz Bixos</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (sessionStorage.getItem("proz_auth") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body class="shell-body">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <img src="logo.png" alt="Logo Proz Bixos" class="logo-mark sidebar-logo">
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <a href="cadastro_animais.html" target="principal" class="nav-link is-active" data-nav>Cadastrar pet</a>
+        <a href="animais_cadastrados.html" target="principal" class="nav-link" data-nav>Pets cadastrados</a>
+        <a href="comprovante.html" target="principal" class="nav-link" data-nav>Último comprovante</a>
+      </nav>
+
+    </aside>
+
+    <main class="shell-main">
+      <header class="shell-header shell-header-row">
+        <div>
+          <h2>Painel operacional</h2>
+          <p>Controle de cadastros e comprovantes em um só lugar.</p>
+        </div>
+        <div class="shell-actions">
+          <button type="button" id="logout-button" class="btn btn-primary">Sair</button>
+        </div>
+      </header>
+
+      <iframe
+        title="Área de conteúdo"
+        name="principal"
+        src="cadastro_animais.html"
+        class="content-frame"
+      ></iframe>
+    </main>
+  </div>
+
+  <script>
+    const navLinks = document.querySelectorAll("[data-nav]");
+    const frame = document.querySelector(".content-frame");
+    const logoutButton = document.getElementById("logout-button");
+
+    function normalizePath(value) {
+      return String(value || "").split("?")[0].split("#")[0];
+    }
+
+    function setActiveByPath(path) {
+      navLinks.forEach((item) => {
+        const targetPath = normalizePath(item.getAttribute("href"));
+        item.classList.toggle("is-active", targetPath === normalizePath(path));
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        setActiveByPath(link.getAttribute("href"));
+      });
+    });
+
+    if (frame) {
+      frame.addEventListener("load", () => {
+        try {
+          const currentPath = new URL(frame.contentWindow.location.href).pathname.split("/").pop();
+          setActiveByPath(currentPath);
+        } catch (error) {
+          setActiveByPath("cadastro_animais.html");
+        }
+      });
+    }
+
+    if (logoutButton) {
+      logoutButton.addEventListener("click", () => {
+        sessionStorage.removeItem("proz_auth");
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+</body>
+</html>

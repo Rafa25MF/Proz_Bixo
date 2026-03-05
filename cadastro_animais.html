@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Wanderley Lopes Batista">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Cadastro de Pet - Proz Bixos</title>
+</head>
+<body class="page">
+  <section class="page-inner">
+    <div class="page-head">
+      <div>
+        <h2>Cadastro completo de pet</h2>
+        <p>Registre dados do animal, tutor, serviços e agenda em um único formulário.</p>
+      </div>
+      <span class="pill">Formulário operacional</span>
+    </div>
+
+    <form id="pet-form">
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="nome_pet">Nome do pet</label>
+          <input type="text" id="nome_pet" required>
+        </div>
+
+        <div class="field-group">
+          <label for="especie_pet">Espécie</label>
+          <select id="especie_pet" required>
+            <option value="">Selecione</option>
+            <option>Cachorro</option>
+            <option>Gato</option>
+            <option>Pássaro</option>
+            <option>Coelho</option>
+            <option>Tartaruga</option>
+            <option>Hamster</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="raca_pet">Raça</label>
+          <input type="text" id="raca_pet" placeholder="Ex.: Shih-tzu">
+        </div>
+
+        <div class="field-group">
+          <label for="idade_pet">Idade (anos)</label>
+          <input type="number" id="idade_pet" min="0" max="30">
+        </div>
+
+        <div class="field-group full">
+          <label>Sexo</label>
+          <div class="inline-options">
+            <label><input type="radio" name="sexo_pet" value="Macho">Macho</label>
+            <label><input type="radio" name="sexo_pet" value="Fêmea">Fêmea</label>
+            <label><input type="radio" name="sexo_pet" value="Não informado" checked>Não informado</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="nome_tutor">Nome do tutor</label>
+          <input type="text" id="nome_tutor" required>
+        </div>
+
+        <div class="field-group">
+          <label for="telefone_tutor">Telefone</label>
+          <input type="tel" id="telefone_tutor" placeholder="(00) 90000-0000" required>
+        </div>
+
+        <div class="field-group">
+          <label for="email_tutor">Email</label>
+          <input type="email" id="email_tutor" placeholder="cliente@provedor.com">
+        </div>
+
+        <div class="field-group">
+          <label for="contato_emergencia">Contato de emergência</label>
+          <input type="tel" id="contato_emergencia" placeholder="(00) 90000-0000">
+        </div>
+
+        <div class="field-group full">
+          <label>Serviços solicitados</label>
+          <div class="inline-options">
+            <label><input type="checkbox" class="servico_pet" value="Banho">Banho</label>
+            <label><input type="checkbox" class="servico_pet" value="Tosa">Tosa</label>
+            <label><input type="checkbox" class="servico_pet" value="Consulta">Consulta</label>
+            <label><input type="checkbox" class="servico_pet" value="Vacinação">Vacinação</label>
+            <label><input type="checkbox" class="servico_pet" value="Hospedagem">Hospedagem</label>
+            <label><input type="checkbox" class="servico_pet" value="Adestramento">Adestramento</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="data_agendamento">Data do agendamento</label>
+          <input type="date" id="data_agendamento" required>
+        </div>
+
+        <div class="field-group">
+          <label for="hora_agendamento">Horário</label>
+          <input type="time" id="hora_agendamento" required>
+        </div>
+
+        <div class="field-group full">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" placeholder="Alergias, comportamento, orientações do tutor..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
+        <button type="reset" class="btn btn-secondary">Limpar Formulário</button>
+      </div>
+      <div id="mensagem-form"></div>
+    </form>
+
+    <p class="footer-note">Ao salvar, o sistema gera comprovante e atualiza os registros automaticamente.</p>
+  </section>
+</body>
+</html>

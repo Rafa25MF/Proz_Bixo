@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Wanderley Lopes Batista">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Pets Cadastrados - Proz Bixos</title>
+</head>
+<body class="page">
+  <section class="page-inner">
+    <div class="page-head">
+      <div>
+        <h2>Pets cadastrados</h2>
+        <p>CRUD completo dos pets cadastrados: criar, visualizar, editar e excluir.</p>
+      </div>
+      <span class="pill" id="pet-count-pill">0 registros</span>
+    </div>
+
+    <article class="panel crud-panel">
+      <h3>Novo pet</h3>
+      <form id="pets-crud-form" class="crud-form">
+        <input type="hidden" id="crud_pet_id">
+        <div class="crud-grid">
+          <div class="field-group">
+            <label for="crud_pet_nome">Nome do pet</label>
+            <input type="text" id="crud_pet_nome" required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_especie">Espécie</label>
+            <input type="text" id="crud_pet_especie" placeholder="Cachorro, Gato..." required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_raca">Raça</label>
+            <input type="text" id="crud_pet_raca">
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_tutor">Tutor</label>
+            <input type="text" id="crud_pet_tutor" required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_telefone">Telefone</label>
+            <input type="tel" id="crud_pet_telefone" required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_servicos">Serviços (separados por vírgula)</label>
+            <input type="text" id="crud_pet_servicos" placeholder="Banho, Tosa" required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_data">Data</label>
+            <input type="date" id="crud_pet_data" required>
+          </div>
+          <div class="field-group">
+            <label for="crud_pet_hora">Horário</label>
+            <input type="time" id="crud_pet_hora" required>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Salvar Pet</button>
+          <button type="button" class="btn btn-secondary" id="pets-cancel-edit" hidden>Cancelar Edição</button>
+        </div>
+        <p id="pets-form-message" class="crud-feedback" aria-live="polite"></p>
+      </form>
+    </article>
+
+    <div class="table-wrap" id="pets-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Pet</th>
+            <th>Espécie/Raça</th>
+            <th>Tutor</th>
+            <th>Contato</th>
+            <th>Serviços</th>
+            <th>Agendamento</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="pets-table-body"></tbody>
+      </table>
+    </div>
+
+    <div id="pets-empty" class="empty-state" hidden>
+      Nenhum cadastro encontrado. Use o menu lateral para cadastrar o primeiro pet.
+    </div>
+  </section>
+</body>
+</html>

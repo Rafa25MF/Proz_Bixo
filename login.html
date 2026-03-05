@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Wanderley Lopes Batista">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="cachorro-principal.svg">
+  <title>Login do Sistema - Proz Bixos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+  <main class="login-wrapper">
+    <section class="login-card">
+      <a href="index.html" class="logo-link logo-link-login" aria-label="Voltar para a página inicial">
+        <img src="logo.png" alt="Logo Proz Bixos" class="logo-mark">
+        <span class="logo-text">
+          <strong>Proz Bixos</strong>
+        </span>
+      </a>
+
+      <h1>Entrar no sistema</h1>
+      <p class="login-sub">Informe usuário e senha para abrir o painel de gestão.</p>
+
+      <form id="login-form" class="login-form">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" type="text" placeholder="admin" required>
+
+        <label for="senha">Senha</label>
+        <div class="password-field">
+          <input id="senha" type="password" placeholder="******" required>
+          <button type="button" id="toggle-password" class="btn password-toggle" aria-pressed="false">Ver Senha</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <a href="index.html" class="btn login-back-button">Voltar</a>
+        <p id="login-message" class="login-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const loginMessage = document.getElementById("login-message");
+    const senhaInput = document.getElementById("senha");
+    const togglePassword = document.getElementById("toggle-password");
+    const LOGIN_USER = "admin";
+    const LOGIN_PASS = "123456";
+
+    if (togglePassword && senhaInput) {
+      togglePassword.addEventListener("click", () => {
+        const showing = senhaInput.type === "password";
+        senhaInput.type = showing ? "text" : "password";
+        togglePassword.textContent = showing ? "Ocultar" : "Ver Senha";
+        togglePassword.setAttribute("aria-pressed", showing ? "true" : "false");
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const usuario = document.getElementById("usuario").value.trim();
+        const senha = document.getElementById("senha").value;
+
+        if (usuario === LOGIN_USER && senha === LOGIN_PASS) {
+          sessionStorage.setItem("proz_auth", "true");
+          if (loginMessage) {
+            loginMessage.className = "login-message ok";
+            loginMessage.textContent = "Login validado. Redirecionando...";
+          }
+          setTimeout(() => {
+            window.location.href = "sistema.html";
+          }, 450);
+          return;
+        }
+
+        if (loginMessage) {
+          loginMessage.className = "login-message warn";
+          loginMessage.textContent = "Usuário ou senha inválidos. Tente novamente.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
